@@ -35,4 +35,43 @@ export function useGameLoop() {
 
     return () => clearInterval(interval)
   }, [isPaused, dimensions])
+
+  // Auto-save effect
+  useEffect(() => {
+    const interval = setInterval(() => {
+      try {
+        const state = useStore.getState()
+        const save = {
+          version: 1,
+          timestamp: Date.now(),
+          game: {
+            antimatter: state.antimatter,
+            dimensions: state.dimensions,
+            galaxies: state.galaxies,
+            dimensionBoosts: state.dimensionBoosts,
+            tick: state.tick,
+            isPaused: state.isPaused,
+            lastTickTime: state.lastTickTime,
+          },
+          branch: {
+            collapse: state.collapse,
+            resonance: state.resonance,
+            entropy: state.entropy,
+            infinity: state.infinity,
+          },
+          meta: {
+            infinityPoints: state.infinityPoints,
+            totalPlayTime: state.totalPlayTime,
+            totalBigCrunches: state.totalBigCrunches,
+            autoSaveInterval: state.autoSaveInterval,
+            lastSaveTime: Date.now(),
+          },
+        }
+        localStorage.setItem('antimatter-twist-save', btoa(JSON.stringify(save)))
+      } catch {
+        // Silently fail save
+      }
+    }, 30000)
+    return () => clearInterval(interval)
+  }, [])
 }
