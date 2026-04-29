@@ -1,0 +1,13 @@
+export const TICK_RATE = 50 // ms per tick
+export const TICK_RATE_MS = TICK_RATE / 1000 // in seconds
+export const DIMENSION_COUNT = 8
+export const BASE_DIMENSION_COST = 1
+export const COST_MULTIPLIER = 1.18921 // ~10th root of 2, so doubling every 10 purchases
+export const BASE_ANTIMATTER_PER_DIMENSION = [1, 1, 2, 6, 24, 120, 720, 5040]
+export const GALAXY_COST_BASE = 1e7
+export const GALAXY_COST_EXPONENT = 1.45
+export const DIMENSION_BOOST_COST_BASE = 1e4
+export const DIMENSION_BOOST_COST_EXPONENT = 1.55
+export const BIG_CRUNCH_THRESHOLD = 1e8 // minimum antimatter to allow crunch
+export const AUTOSAVE_INTERVAL = 30000 // ms
+export const SHARD_DECAY_RATE = 0.9 // fraction of shards kept on prestige
