@@ -1,5 +1,5 @@
 import { DIMENSION_DEFS } from '../data/dimensions'
-import { COST_MULTIPLIER, GALAXY_COST_BASE, GALAXY_COST_EXPONENT, DIMENSION_BOOST_COST_BASE, DIMENSION_BOOST_COST_EXPONENT } from '../utils/constants'
+import { COST_MULTIPLIER, TICK_RATE_MS } from '../utils/constants'
 
 export function getDimensionCost(tier: number, count: number): number {
   const def = DIMENSION_DEFS[tier - 1]
@@ -19,10 +19,30 @@ export function getTotalProduction(dimensions: { tier: number; count: number; pr
   }, 0)
 }
 
-export function getGalaxyCost(galaxies: number): number {
-  return Math.floor(GALAXY_COST_BASE * Math.pow(GALAXY_COST_EXPONENT, galaxies))
-}
+/** Each dimension tier's production is multiplied by ALL lower tier counts.
+ *  Dim2 rate = Dim2_count × Dim1_count × base_rate
+ *  Dim3 rate = Dim3_count × Dim2_count × Dim1_count × base_rate
+ *  ...
+ *  Dim8 rate = Dim8_count × ... × Dim1_count × base_rate
+ *  Returns total Antimatter per tick. */
+export function getAntimatterPerTick(
+  dimensions: { tier: number; count: number; productionMultiplier: number; baseProduction: number }[]
+): number {
+  let accumulator = 1 // product of all lower tier counts
+  let total = 0
 
-export function getDimensionBoostCost(boosts: number): number {
-  return Math.floor(DIMENSION_BOOST_COST_BASE * Math.pow(DIMENSION_BOOST_COST_EXPONENT, boosts))
+  for (let tier = 1; tier <= 8; tier++) {
+    const dim = dimensions[tier - 1]
+    if (!dim || dim.count === 0) {
+      // If any tier in the chain is 0, no production from this tier or above cascades through it
+      // Reset accumulator so higher tiers don't produce through a broken chain
+      accumulator = 0
+      continue
+    }
+    const production = dim.count * dim.baseProduction * dim.productionMultiplier * accumulator
+    total += production
+    accumulator *= dim.count
+  }
+
+  return total * TICK_RATE_MS
 }

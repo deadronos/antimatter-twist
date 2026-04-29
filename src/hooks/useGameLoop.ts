@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useStore } from '../store'
-import { getTotalProduction } from '../game/calculations'
-import { tick } from '../game/tick'
+import { getAntimatterPerTick } from '../game/calculations'
 import { TICK_RATE } from '../utils/constants'
 
 export function useGameLoop() {
@@ -24,10 +23,9 @@ export function useGameLoop() {
       accumulated += delta
 
       while (accumulated >= TICK_RATE) {
-        const production = getTotalProduction(dimensions)
-        if (production > 0) {
-          const newAM = tick({ antimatter: 0, isPaused: false }, production)
-          useStore.setState((s) => ({ antimatter: s.antimatter + newAM }))
+        const amPerTick = getAntimatterPerTick(dimensions)
+        if (amPerTick > 0) {
+          useStore.setState((s) => ({ antimatter: s.antimatter + amPerTick }))
         }
         accumulated -= TICK_RATE
       }
