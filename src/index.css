@@ -1,0 +1,15 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0d0d12;
+  --panel: #16161e;
+  --border: #2a2a3a;
+  --text: #e8e8f0;
+  --text-dim: #8888a0;
+  --collapse: #ff6b35;
+  --resonance: #00d4ff;
+  --entropy: #b366ff;
+  --infinity: #39e09b;
+  --antimatter: #c678dd;
+}
+body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; min-height: 100vh; }
+#root { min-height: 100vh; }

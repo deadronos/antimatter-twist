@@ -1,0 +1,29 @@
+{
+  "name": "antimatter-twist",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "test": "vitest run",
+    "lint": "eslint src --max-warnings=0",
+    "fix": "eslint src --fix"
+  },
+  "dependencies": {
+    "immer": "^10.1.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^9.18.0",
+    "jsdom": "^29.1.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.59.1",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  }
+}
